@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>The Reset — A 21-Day Three Changes Tracker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<!-- Top Bar -->
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark"></span>
+    <span class="brand-name">the reset</span>
+  </div>
+  <nav class="tabs">
+    <button class="tab active" data-tab="today">Today</button>
+    <button class="tab" data-tab="history">History</button>
+    <button class="tab" data-tab="insights">Insights</button>
+  </nav>
+  <div class="status-bar">
+    <div class="status-pill">
+      <span class="status-label">Day</span>
+      <span class="status-value" id="dayCount">1</span>
+      <span class="status-divider">/</span>
+      <span class="status-total">21</span>
+    </div>
+    <div class="status-pill streak">
+      <span class="streak-icon">▲</span>
+      <span class="status-value" id="streakCount">0</span>
+      <span class="status-label">streak</span>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- TODAY VIEW -->
+<section class="view view-today active" id="view-today">
+
+  <div class="today-header">
+    <p class="eyebrow" id="todayEyebrow">Today</p>
+    <h1 class="hero-date" id="heroDate">—</h1>
+    <p class="hero-quote">Three small changes. One day at a time.</p>
+  </div>
+
+  <div class="cards-grid">
+
+    <!-- CARD 1: PHONE -->
+    <article class="habit-card" data-habit="phone">
+      <div class="card-head">
+        <span class="card-num">01</span>
+        <h2 class="card-title">Phone Boundaries</h2>
+        <p class="card-sub">Reclaim focus and sleep.</p>
+      </div>
+      <div class="card-body">
+        <label class="check-row">
+          <input type="checkbox" id="phoneDeepWork" />
+          <span class="check-box"></span>
+          <span class="check-label">
+            <strong>1 hour</strong> phone-off during deep work
+          </span>
+        </label>
+        <label class="check-row">
+          <input type="checkbox" id="phoneFreeBedtime" />
+          <span class="check-box"></span>
+          <span class="check-label">
+            <strong>1 hour</strong> phone-free before bed
+          </span>
+        </label>
+      </div>
+      <div class="card-foot">
+        <span class="card-progress" id="phoneProgress">0 / 2</span>
+      </div>
+    </article>
+
+    <!-- CARD 2: GOOD THINGS -->
+    <article class="habit-card" data-habit="gratitude">
+      <div class="card-head">
+        <span class="card-num">02</span>
+        <h2 class="card-title">Three Good Things</h2>
+        <p class="card-sub">Shift what you pay attention to.</p>
+      </div>
+      <div class="card-body">
+        <div class="good-thing">
+          <span class="gt-num">1</span>
+          <textarea id="gt1" rows="2" placeholder="One good thing from today…"></textarea>
+        </div>
+        <div class="good-thing">
+          <span class="gt-num">2</span>
+          <textarea id="gt2" rows="2" placeholder="A second good thing…"></textarea>
+        </div>
+        <div class="good-thing">
+          <span class="gt-num">3</span>
+          <textarea id="gt3" rows="2" placeholder="And one more…"></textarea>
+        </div>
+      </div>
+      <div class="card-foot">
+        <span class="card-progress" id="gratitudeProgress">0 / 3</span>
+      </div>
+    </article>
+
+    <!-- CARD 3: SLEEP & MOVE -->
+    <article class="habit-card" data-habit="sleep">
+      <div class="card-head">
+        <span class="card-num">03</span>
+        <h2 class="card-title">Sleep &amp; Movement</h2>
+        <p class="card-sub">Give your brain what it needs.</p>
+      </div>
+      <div class="card-body">
+        <div class="metric-row">
+          <label for="sleepHours" class="metric-label">Hours slept last night</label>
+          <input type="number" id="sleepHours" step="0.5" min="0" max="14" placeholder="—" />
+        </div>
+        <div class="metric-row">
+          <label for="movementMinutes" class="metric-label">Movement today (minutes)</label>
+          <input type="number" id="movementMinutes" step="5" min="0" max="600" placeholder="—" />
+        </div>
+        <div class="metric-row">
+          <label for="bedtimeConsistent" class="metric-label">Within my bedtime window</label>
+          <select id="bedtimeConsistent">
+            <option value="">—</option>
+            <option value="yes">Yes</option>
+            <option value="no">No</option>
+          </select>
+        </div>
+      </div>
+      <div class="card-foot">
+        <span class="card-progress" id="sleepProgress">0 / 3</span>
+      </div>
+    </article>
+
+  </div>
+
+  <!-- DAILY CHECK-IN -->
+  <section class="checkin">
+    <header class="section-head">
+      <p class="eyebrow">Daily Check-In</p>
+      <h3 class="section-title">How did today feel?</h3>
+    </header>
+    <div class="sliders">
+      <div class="slider-row">
+        <label for="mood">Mood</label>
+        <input type="range" id="mood" min="1" max="10" value="5" />
+        <span class="slider-value" id="moodVal">5</span>
+      </div>
+      <div class="slider-row">
+        <label for="focus">Focus</label>
+        <input type="range" id="focus" min="1" max="10" value="5" />
+        <span class="slider-value" id="focusVal">5</span>
+      </div>
+      <div class="slider-row">
+        <label for="sleepQuality">Sleep</label>
+        <input type="range" id="sleepQuality" min="1" max="10" value="5" />
+        <span class="slider-value" id="sleepQualVal">5</span>
+      </div>
+    </div>
+    <div class="notes-row">
+      <label for="notes" class="metric-label">One sentence on today (optional)</label>
+      <textarea id="notes" rows="2" placeholder="Anything worth remembering…"></textarea>
+    </div>
+  </section>
+
+  <div class="action-row">
+    <button class="btn-primary" id="saveBtn">Save Today</button>
+    <span class="save-status" id="saveStatus"></span>
+  </div>
+
+</section>
+
+<!-- HISTORY VIEW -->
+<section class="view view-history" id="view-history">
+  <div class="today-header">
+    <p class="eyebrow">History</p>
+    <h1 class="hero-date">21-Day Map</h1>
+    <p class="hero-quote">Each square is one day. Hover to see what you did.</p>
+  </div>
+
+  <div class="heatmap" id="heatmap"></div>
+
+  <div class="history-list" id="historyList">
+    <p class="empty-state">No days logged yet. Start with today.</p>
+  </div>
+</section>
+
+<!-- INSIGHTS VIEW -->
+<section class="view view-insights" id="view-insights">
+  <div class="today-header">
+    <p class="eyebrow">Insights</p>
+    <h1 class="hero-date">Your Patterns</h1>
+    <p class="hero-quote">Four to six weeks gives you enough data to know what's working.</p>
+  </div>
+
+  <div class="stats-grid">
+    <div class="stat-card">
+      <p class="stat-label">Days Logged</p>
+      <p class="stat-value" id="statDaysLogged">0</p>
+    </div>
+    <div class="stat-card">
+      <p class="stat-label">Current Streak</p>
+      <p class="stat-value" id="statStreak">0</p>
+    </div>
+    <div class="stat-card">
+      <p class="stat-label">Avg Mood</p>
+      <p class="stat-value" id="statMood">—</p>
+    </div>
+    <div class="stat-card">
+      <p class="stat-label">Avg Focus</p>
+      <p class="stat-value" id="statFocus">—</p>
+    </div>
+    <div class="stat-card">
+      <p class="stat-label">Avg Sleep Quality</p>
+      <p class="stat-value" id="statSleep">—</p>
+    </div>
+    <div class="stat-card">
+      <p class="stat-label">Avg Sleep Hours</p>
+      <p class="stat-value" id="statSleepHrs">—</p>
+    </div>
+  </div>
+
+  <section class="keystone">
+    <header class="section-head">
+      <p class="eyebrow">Your Keystone Habit</p>
+      <h3 class="section-title" id="keystoneText">Log a few days to surface your strongest habit.</h3>
+    </header>
+    <div class="keystone-bars" id="keystoneBars"></div>
+  </section>
+
+  <div class="action-row">
+    <button class="btn-secondary" id="exportBtn">Export Data (JSON)</button>
+    <button class="btn-ghost" id="resetBtn">Reset 21 Days</button>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <p>The Reset — Three Changes That Move the Needle · Science of Happiness · Spring 2026</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
